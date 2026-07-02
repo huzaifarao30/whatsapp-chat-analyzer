@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* ── Custom design tokens ─────────────────────────────────────── */
+:root {
+  --color-primary: #6C63FF;
+  --color-primary-dark: #5A52E8;
+  --color-secondary: #FF6584;
+  --color-accent: #43E97B;
+  --color-accent-orange: #FF9F43;
+  --color-bg: #0D0D1A;
+  --color-bg-card: #16162A;
+  --color-bg-hover: #1E1E35;
+  --color-border: #2A2A45;
+  --color-text: #E8E8F0;
+  --color-text-muted: #8888AA;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ── Selection ────────────────────────────────────────────────── */
+::selection {
+  background: rgba(108, 99, 255, 0.3);
+  color: #fff;
+}
+
+/* ── Glassmorphism ────────────────────────────────────────────── */
+.glass {
+  background: rgba(22, 22, 42, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Gradient text ────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #6C63FF 0%, #FF6584 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Card ─────────────────────────────────────────────────────── */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(108, 99, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.1);
+}
+
+/* ── Glow effects ─────────────────────────────────────────────── */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+.glow-pink {
+  box-shadow: 0 0 20px rgba(255, 101, 132, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(67, 233, 123, 0.3);
+}
+
+/* ── Gradient backgrounds ─────────────────────────────────────── */
+.gradient-primary {
+  background: linear-gradient(135deg, #6C63FF 0%, #8B5CF6 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #FF6584 0%, #FF9F43 100%);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
+}
+
+/* ── Animated gradient background ────────────────────────────── */
+.animated-bg {
+  background: linear-gradient(-45deg, #0D0D1A, #16162A, #0D0D1A, #1A0D2E);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Pulse ring ───────────────────────────────────────────────── */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--color-primary);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ── Skeleton loader ──────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #16162A 25%, #1E1E35 50%, #16162A 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Utility ──────────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Recharts custom dark theme ───────────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--color-bg-card) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+}
+
+.recharts-text,
+.recharts-cartesian-axis-tick-value {
+  fill: var(--color-text-muted) !important;
+  font-size: 12px;
+}
+
+.recharts-legend-item-text {
+  color: var(--color-text-muted) !important;
+}
+
+/* ── Dropzone ─────────────────────────────────────────────────── */
+.dropzone-active {
+  border-color: var(--color-primary) !important;
+  background: rgba(108, 99, 255, 0.08) !important;
+}
+
+.upload-zone-content > * {
+  max-width: 100%;
+}
